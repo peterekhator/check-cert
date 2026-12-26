@@ -30,6 +30,26 @@ bash check-cert.sh example.com shop.example.com blog.example.com
 
 It only reads the certificates a site already shows to every visitor. It changes nothing and sends nothing anywhere else.
 
+## Use it with your AI agent
+
+This repo is also an [agent skill](https://agentskills.io). Your agent looks through your project, lists the domains it finds, checks them all, and tells you which ones need attention.
+
+```bash
+npx skills add peterekhator/check-cert
+```
+
+That works with Claude Code, Codex, Cursor and many others. For Claude Code, you can also clone it straight into your skills folder:
+
+```bash
+git clone https://github.com/peterekhator/check-cert ~/.claude/skills/check-cert
+```
+
+Then ask:
+
+> Find every domain in this project and check it for Chrome's March 15 certificate change.
+
+The skill only checks. It tells your agent not to renew or change anything unless you ask. You can read [exactly what it says](SKILL.md) first.
+
 ## What you'll see
 
 <p align="center">
