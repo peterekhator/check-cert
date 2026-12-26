@@ -47,7 +47,7 @@ name_of() {
 
 # Returns 0 = not affected, 1 = affected, 2 = could not tell
 check() {
-  local site host port chain line cert='' inside=0 n=0 hit=0 key
+  local site host port chain line cert='' own='' inside=0 n=0 hit=0 key
   site=${1#https://}
   site=${site#http://}
   site=${site%%/*}
@@ -68,8 +68,11 @@ check() {
     case "$line" in
       *"END CERTIFICATE"*)
         inside=0
+        # Some servers send their own certificate twice. The copy isn't an authority.
+        [ "$cert" = "$own" ] && continue
         key=$(key_of "$cert")
         if [ "$n" = 0 ]; then
+          own=$cert
           echo "Website    $(name_of "$cert")    $key"
           echo "Expires    $(openssl x509 -noout -enddate <<<"$cert" | cut -d= -f2)"
         elif [ "$key" = "P-256" ]; then
