@@ -85,7 +85,7 @@ Think of a certificate as an ID card for your website. A company your browser tr
 |---|---|
 | `0` | No P-256 authority found |
 | `1` | At least one site is affected |
-| `2` | At least one site couldn't be checked |
+| `2` | At least one site couldn't be checked. Others may still be affected, so read each `RESULT` line. |
 
 ## What it can't tell you
 

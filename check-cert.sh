@@ -9,7 +9,7 @@
 #   bash check-cert.sh example.com shop.example.com example.org:8443
 #
 # Exit codes: 0 = nothing affected, 1 = at least one site affected,
-#             2 = at least one site could not be checked
+#             2 = at least one site could not be checked (others may be affected)
 # Needs only bash and openssl. It reads certificates and changes nothing.
 # https://github.com/peterekhator/check-cert
 
