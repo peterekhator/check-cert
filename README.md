@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.jpg" alt="Is your website on Chrome's list? A website ID card with a gold SIGNED seal, standing in front of a city at dusk." width="100%">
+  <img src="assets/banner.png" alt="Is your website on Chrome's list? A website ID card with a gold SIGNED seal." width="100%">
 </p>
 
 # check-cert
